@@ -76,7 +76,7 @@ nghttp2::asio_http2::header_map httpOptionsHeaders(const std::set<std::string>& 
     return headers;
 }
 
-constexpr nghttp2::asio_http2::header_map::value_type contentType(const std::string& mimeType)
+nghttp2::asio_http2::header_map::value_type contentType(const std::string& mimeType)
 {
     return {"content-type", {mimeType, false}};
 }
@@ -826,7 +826,7 @@ Server::~Server()
 {
     // notification to stop has to go through the asio io_context
     for (const auto& service : server->io_services()) {
-        boost::asio::deadline_timer t{*service, boost::posix_time::pos_infin};
+        boost::asio::deadline_timer t{*service, boost::posix_time::ptime(boost::posix_time::pos_infin)};
         t.async_wait([server = this->server.get()](const boost::system::error_code&) {
                 spdlog::trace("Stoping HTTP/2 server");
                 server->stop();

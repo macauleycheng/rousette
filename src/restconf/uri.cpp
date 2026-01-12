@@ -556,7 +556,7 @@ std::vector<PathSegment> asPathSegments(const std::string& uriPath)
 }
 
 /** @brief Checks if the RPC with this schema path should be handled internally by the RESTCONF server */
-constexpr bool isInternalRPCPath(const std::string& schemaPath)
+bool isInternalRPCPath(const std::string& schemaPath)
 {
     std::vector<std::string> arr{
         "/ietf-subscribed-notifications:establish-subscription",
